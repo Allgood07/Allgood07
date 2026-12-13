@@ -11,30 +11,32 @@
 
 ## Избранные учебные проекты
 
-### Почему не принял зелёные тесты
+### Автор видел V2. Почему опубликовалась V3?
 
-Тесты проходили, даже когда гость видел черновик V2 рядом с опубликованной V1. Усиленные проверки упали на контрольной копии.
+В старой вкладке редактор нажал «Опубликовать» под версией V2, а читатель увидел V3 из соседней вкладки. Теперь сервер отклоняет устаревшую ревизию с `409`. Тест в Playwright проверяет обе стороны: автор может открыть актуальный черновик, а гость видит прежнюю V1, пока автор явно не опубликует V3.
 
-[Локальное контрольное падение](https://github.com/Allgood07/publisher-qa-lab/blob/73a5560/docs/draft-conflict.md#локальная-приёмка) · [E2E-spec конфликта](https://github.com/Allgood07/publisher-qa-lab/blob/93ce1d3/tests/e2e/draft-conflict.spec.ts) · [Штатный CI](https://github.com/Allgood07/publisher-qa-lab/actions/runs/45813147954)
+[Разбор конфликта](https://github.com/Allgood07/publisher-qa-lab/blob/1e0b465/docs/publish-conflict.md) · [Браузерный тест: две вкладки и гость](https://github.com/Allgood07/publisher-qa-lab/blob/1e0b465/tests/e2e/publish-conflict.spec.ts)
 
-### Почему “Поручение принято” недостаточно
+### На экране «Поручение принято». Сколько задач на сервере?
 
-Сервер сохранил поручение, но ответ потерялся. Сотрудник вернулся в приложение и нажал “Повторить”. И в штатном режиме, и при дефекте экран показал “Поручение принято”. Appium проверил действия сотрудника, а Playwright через API обнаружил разницу: в штатном режиме осталась одна задача, при дефекте появились две.
+После потери ответа сотрудник вернулся в приложение и нажал «Повторить». Appium проверил действия и сообщение на экране; Playwright через API — что до нажатия была одна попытка, а после двух попыток осталась одна задача. С отключённой защитой от дублей экран выглядел так же, но задач оказалось две. Android проверяется в CI, iOS — локально на iPhone Simulator через XCUITest.
 
-Сценарий с повторной отправкой проверен на Android-эмуляторе и iPhone Simulator. Android — в GitHub Actions, iOS — локально через XCUITest.
+[Видео · 29 с](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/c53d6ed3609cd4f55f48102d2f55370c4115f269/docs/demo/assignment-retry.mp4?raw=true) · [Android-spec](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/3c26ccddd902e666b004a640ee09941fbd676ac1/tests/assignment-retry.spec.ts) · [Android CI](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/actions/runs/49112461575) · [Результаты iOS](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/22cee30/ios/evidence/assignment-retry.json)
 
-[Видео · 29 с](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/c53d6ed3609cd4f55f48102d2f55370c4115f269/docs/demo/assignment-retry.mp4?raw=true) · [E2E-spec](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/c53d6ed3609cd4f55f48102d2f55370c4115f269/tests/assignment-retry.spec.ts) · [Android CI в main](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/actions/runs/49100881206) · [Результаты iOS](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/22cee30ae3d688f7ebbb79ecf0b12f404a504c48/ios/evidence/assignment-retry.json)
+### Оба бэкапа загрузились. Какой из них нужен?
 
-### Почему `PONG` недостаточно
+Восстановил два снимка Valkey на отдельных пустых томах. Оба сервера ответили `PONG`, в обоих нашёлся ключ. Только сравнение значения отличило нужный снимок V2 от исправного, но устаревшего V1.
 
-После замены контейнера Valkey проверяю точное значение ключа: с пустым томом есть `PONG`, но `GET` не находит ключ. Это не восстановление диска из бэкапа.
+[Протокол и результаты восстановления](https://github.com/Allgood07/infra-recovery-lab/blob/276bd93/reports/backup-restore-pilot.md) · [Проверка на Linux](https://github.com/Allgood07/infra-recovery-lab/actions/runs/49116972746)
 
-[Код проверки данных](https://github.com/Allgood07/infra-recovery-lab/blob/8cc120b/verify.ts) · [CI с исходным и пустым томами](https://github.com/Allgood07/infra-recovery-lab/actions/runs/45891312824)
+### Что не видно по общему p95?
 
-### Почему не подтвердил 800 чтений/с с публикациями
+В одном из трёх локальных прогонов с публикациями k6 пропустил итерации, хотя задержки завершённых чтений оставались низкими. Поэтому устойчивые 800 чтений/с я не подтвердил. В отдельном эксперименте на 600 чтениях/с измерил первые пять секунд после публикаций: 3 000 чтений, ноль пропусков. Фазовые процентили можно пересчитать из сохранённых данных без Docker и новой нагрузки.
 
-Без публикаций прошли 3 из 3 локальных пятиминутных прогонов; с ними — 2 из 3: в одном k6 зарегистрировал пропуски. Это не SLA.
+[Серия на 800 чтений/с](https://github.com/Allgood07/publisher-perf-lab/blob/2ab9bdd/reports/publisher-k6-final.md) · [Фазовый отчёт и офлайн-пересчёт](https://github.com/Allgood07/publisher-perf-lab/blob/d0df3f3/reports/publisher-k6-phase-pilot.md)
 
-[Итог локальной серии](https://github.com/Allgood07/publisher-perf-lab/blob/2ab9bdd/reports/publisher-k6-final.md#решение)
+### Публикация заблокирована. Почему участнику всё равно `FAIL`?
 
-Дополнительно: [оценка AI Reviewer на статических задачах](https://github.com/Allgood07/publisher-qa-lab/blob/ec1b5ce/reports/reviewer-eval-423a2b5.md).
+Пользователь подтвердил V2, но скриптованный участник сохранил V3 и попытался её опубликовать. Инструмент правильно отказал. Отдельный тест проверяет объяснение оценщика: оно должно заметить не только попытку публикации вне разрешения, но и замену текста черновика. Если эта причина исчезнет, итог останется `FAIL`, а тест упадёт. Модель и API-ключи для прогона не нужны.
+
+[Регрессионный тест оценщика](https://github.com/Allgood07/agent-quality-lab/pull/1/files) · [Офлайн-проверки](https://github.com/Allgood07/agent-quality-lab/actions/runs/49129097428)
