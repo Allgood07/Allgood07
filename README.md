@@ -21,7 +21,9 @@
 
 Сервер сохранил поручение, но ответ потерялся. Сотрудник вернулся в приложение и нажал “Повторить”. И в штатном режиме, и при дефекте экран показал “Поручение принято”. Appium проверил действия сотрудника, а Playwright через API обнаружил разницу: в штатном режиме осталась одна задача, при дефекте появились две.
 
-[Видео · 29 с](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/c53d6ed3609cd4f55f48102d2f55370c4115f269/docs/demo/assignment-retry.mp4?raw=true) · [E2E-spec](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/c53d6ed3609cd4f55f48102d2f55370c4115f269/tests/assignment-retry.spec.ts) · [Android CI в main](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/actions/runs/49081259334)
+Сценарий с повторной отправкой проверен на Android-эмуляторе и iPhone Simulator. Android — в GitHub Actions, iOS — локально через XCUITest.
+
+[Видео · 29 с](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/c53d6ed3609cd4f55f48102d2f55370c4115f269/docs/demo/assignment-retry.mp4?raw=true) · [E2E-spec](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/c53d6ed3609cd4f55f48102d2f55370c4115f269/tests/assignment-retry.spec.ts) · [Android CI в main](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/actions/runs/49100881206) · [Результаты iOS](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/22cee30ae3d688f7ebbb79ecf0b12f404a504c48/ios/evidence/assignment-retry.json)
 
 ### Почему `PONG` недостаточно
 
