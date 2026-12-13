@@ -17,6 +17,12 @@
 
 [Локальное контрольное падение](https://github.com/Allgood07/publisher-qa-lab/blob/73a5560/docs/draft-conflict.md#локальная-приёмка) · [E2E-spec конфликта](https://github.com/Allgood07/publisher-qa-lab/blob/93ce1d3/tests/e2e/draft-conflict.spec.ts) · [Штатный CI](https://github.com/Allgood07/publisher-qa-lab/actions/runs/45813147954)
 
+### Почему “Поручение принято” недостаточно
+
+Сервер сохранил поручение, но ответ потерялся. Сотрудник вернулся в приложение и нажал “Повторить”. И в штатном режиме, и при дефекте экран показал “Поручение принято”. Appium проверил действия сотрудника, а Playwright через API обнаружил разницу: в штатном режиме осталась одна задача, при дефекте появились две.
+
+[Видео · 29 с](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/c53d6ed3609cd4f55f48102d2f55370c4115f269/docs/demo/assignment-retry.mp4?raw=true) · [E2E-spec](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/blob/c53d6ed3609cd4f55f48102d2f55370c4115f269/tests/assignment-retry.spec.ts) · [Android CI в main](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/actions/runs/49081259334)
+
 ### Почему `PONG` недостаточно
 
 После замены контейнера Valkey проверяю точное значение ключа: с пустым томом есть `PONG`, но `GET` не находит ключ. Это не восстановление диска из бэкапа.
